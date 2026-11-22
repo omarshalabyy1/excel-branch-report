@@ -1,56 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" width="1000" height="230" role="img" aria-label="Branch Excel report: 192 branch Excel files, 10,089 rows, one clean table. 253 errors caught and set aside with the reason. Rebuilt in one click.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="Branch Excel report: every branch file, one clean table. Messy monthly Excel files in, a trusted weekly report out, in one click. 192 branch files, 10,089 rows read, 253 errors caught, 1 click to rebuild.">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0B1220"/>
-      <stop offset="1" stop-color="#10213A"/>
+      <stop offset="0.55" stop-color="#10213A"/>
+      <stop offset="1" stop-color="#1E1B4B"/>
     </linearGradient>
-      <radialGradient id="jrGlowA" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.4"/>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.45"/>
       <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="jrGlowB" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#14B8A6" stop-opacity="0.3"/>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#14B8A6" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <style>
-    text { font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
-    .kicker { font-size: 15px; font-weight: 600; fill: #60A5FA; letter-spacing: 2px; }
-    .title { font-size: 40px; font-weight: 800; fill: #FFFFFF; }
-    .sub { font-size: 18px; fill: #CBD5E1; }
-    .num { font-size: 26px; font-weight: 800; fill: #FFFFFF; }
-    .lbl { font-size: 15px; fill: #94A3B8; }
-      .wave { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 10; animation: flow 6s linear infinite; }
+    .sans { font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
+    .wave { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 10; animation: flow 6s linear infinite; }
     @keyframes flow { to { stroke-dashoffset: -120; } }
+    .pulse { animation: pulse 3s ease-in-out infinite; transform-origin: 900px 100px; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.08); opacity: 1; } }
   </style>
 
-  <rect width="1000" height="230" rx="22" fill="url(#bg)"/>
-  <circle cx="880" cy="60" r="190" fill="url(#jrGlowA)"/>
-  <circle cx="160" cy="210" r="170" fill="url(#jrGlowB)"/>
-  <path class="wave" stroke="#2DD4BF" stroke-opacity="0.5" d="M24 219 C 200 214, 330 223, 500 219 S 800 215, 976 219"/>
-  <path class="wave" stroke="#A78BFA" stroke-opacity="0.4" style="animation-duration:9s" d="M40 225 C 220 221, 360 228, 520 225 S 820 222, 960 225"/>
+  <rect width="1000" height="300" rx="22" fill="url(#bg)"/>
+  <circle cx="880" cy="70" r="190" fill="url(#glowA)"/>
+  <circle cx="160" cy="280" r="170" fill="url(#glowB)"/>
 
-  <text x="50" y="58" class="kicker">PROJECT · BRANCH EXCEL REPORT</text>
-  <text x="50" y="108" class="title">Every branch file, one clean table</text>
-  <text x="50" y="142" class="sub">Messy monthly Excel files in. A trusted weekly report out, in one click.</text>
+  <path class="wave" stroke="#2DD4BF" stroke-opacity="0.55" d="M0 262 C 150 228, 300 298, 480 262 S 780 234, 1000 258"/>
+  <path class="wave" stroke="#A78BFA" stroke-opacity="0.45" style="animation-duration:9s" d="M0 282 C 180 256, 330 304, 520 278 S 820 254, 1000 276"/>
 
-  <!-- the four numbers -->
-  <g transform="translate(50,168)">
-    <text x="0" y="24" class="num">192</text><text x="58" y="23" class="lbl">branch files</text>
-    <text x="190" y="24" class="num">10,089</text><text x="290" y="23" class="lbl">rows read</text>
-    <text x="400" y="24" class="num">253</text><text x="456" y="23" class="lbl">errors caught</text>
-    <text x="590" y="24" class="num">1</text><text x="610" y="23" class="lbl">click to rebuild</text>
+  <!-- Title -->
+  <text x="50" y="112" class="sans" font-size="46" font-weight="700" fill="#FFFFFF">Every branch file, one clean table</text>
+  <text x="52" y="150" class="sans" font-size="20" font-weight="600" fill="#5EEAD4">Branch Excel report</text>
+  <text x="52" y="178" class="sans" font-size="15" fill="#CBD5E1">Messy monthly Excel files in. A trusted weekly report out, in one click.</text>
+
+  <!-- Key numbers -->
+  <g class="sans">
+    <text x="52" y="226" font-size="26" font-weight="700" fill="#FFFFFF">192</text><text x="104" y="225" font-size="15" fill="#CBD5E1">branch files</text>
+    <text x="232" y="226" font-size="26" font-weight="700" fill="#FFFFFF">10,089</text><text x="324" y="225" font-size="15" fill="#CBD5E1">rows read</text>
+    <text x="432" y="226" font-size="26" font-weight="700" fill="#FFFFFF">253</text><text x="484" y="225" font-size="15" fill="#CBD5E1">errors caught</text>
+    <text x="622" y="226" font-size="26" font-weight="700" fill="#FFFFFF">1</text><text x="642" y="225" font-size="15" fill="#CBD5E1">click to rebuild</text>
   </g>
 
-  <!-- files stacking into one table -->
-  <g transform="translate(790,40)" fill="none" stroke-width="2">
-    <rect x="0" y="0" width="54" height="68" rx="6" stroke="#475569"/>
-    <rect x="12" y="12" width="54" height="68" rx="6" stroke="#64748B" fill="#0B1220"/>
-    <rect x="24" y="24" width="54" height="68" rx="6" stroke="#94A3B8" fill="#0B1220"/>
-    <path d="M34 44h34M34 56h34M34 68h22" stroke="#94A3B8"/>
-    <path d="M92 58h34" stroke="#60A5FA" stroke-dasharray="4 5"/>
-    <path d="M120 52l8 6-8 6" stroke="#60A5FA"/>
-    <rect x="136" y="18" width="34" height="80" rx="6" stroke="#3B82F6" fill="#3B82F6" fill-opacity="0.15"/>
-    <path d="M136 38h34M136 58h34M136 78h34" stroke="#3B82F6"/>
+  <!-- Network mark -->
+  <g class="pulse" stroke="#5EEAD4" stroke-opacity="0.8" stroke-width="1.6">
+    <line x1="900" y1="100" x2="868" y2="72"/>
+    <line x1="900" y1="100" x2="932" y2="72"/>
+    <line x1="900" y1="100" x2="868" y2="128"/>
+    <line x1="900" y1="100" x2="932" y2="128"/>
+    <circle cx="900" cy="100" r="15" fill="#1E3A5F"/>
+    <circle cx="868" cy="72" r="7" fill="#0F172A"/>
+    <circle cx="932" cy="72" r="7" fill="#0F172A"/>
+    <circle cx="868" cy="128" r="7" fill="#0F172A"/>
+    <circle cx="932" cy="128" r="7" fill="#0F172A"/>
   </g>
 </svg>

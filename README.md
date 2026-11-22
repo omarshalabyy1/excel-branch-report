@@ -103,13 +103,17 @@ docs/                    the diagrams and charts in this README
 
 ## 🏗️ For engineers
 
-Every file `run.py` reads and writes, and the rows in each of the six layers: Bronze layer (`read_branch_file()`, values as received), Silver layer (`clean()`), Gold layer (`check()`, which writes `clean_sales.csv` and the set-aside rows), Semantic layer (the Power BI model), Analytical layer (the Summary and Weekly sales tables, the DAX measures) and Reporting layer (the Excel workbook, the Power BI pages):
+The stages, from the branch files to the reports: Read (`read_branch_file()`, values as received), Clean (`clean()`), Check (`check()`, which writes the three CSV files), then the Power BI data model, the DAX measures and Excel tables, and the reports:
 
-![Data flow through the six layers: Bronze, Silver, Gold, Semantic, Analytical, Reporting](docs/data-flow.svg)
+![High level architecture: 192 branch files, value_map.csv and config/client.yaml; run.py reads, cleans and checks them in pandas (10,089 rows read, 9,836 clean, 253 set aside, written to three CSV files); Power BI loads 5 tables in a star with 4 relationships and 14 DAX measures; the reports are weekly_report.xlsx with 4 sheets and a two-page Power BI report](docs/architecture.drawio.svg)
 
-The Semantic layer is the Power BI model: a star of Sales, Branch and Date, plus the Set Aside and Files tables for the Data quality page:
+Every file `run.py` reads and writes, and every read in the Power BI steps, one line each (28 reads):
 
-![The Semantic layer: the Power BI model](docs/data-model.svg)
+![Data flow: data/input/*.xlsx and value_map.csv; lines (10,089 rows as sent) and df (one standard); clean_sales.csv (9,836 rows), set_aside_rows.csv (253 rows with the reason) and file_log.csv (192 rows); the Power BI tables Sales, Set Aside, Files, Branch (from Files) and Date (1,461 days); the Excel Summary and Weekly sales tables and 14 DAX measures; weekly_report.xlsx and the two-page Power BI report](docs/data-flow.drawio.svg)
+
+The Power BI data model: Sales, Set Aside and Files as fact tables, Branch and Date as dimensions:
+
+![Star schema of the Power BI data model: Sales (9,836 rows, 15 columns, no key), Set Aside (253 rows, key file and excel_row) and Files (192 rows, key file); Branch (4 rows) links one to many to all three on branch, and Date (1,461 days) to Sales on order_date](docs/data-model.drawio.svg)
 
 ## 🗂️ Data
 
