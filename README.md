@@ -103,13 +103,13 @@ docs/                    the diagrams and charts in this README
 
 ## 🏗️ For engineers
 
-The stages, from the branch files to the reports: Read (`read_branch_file()`, values as received), Clean (`clean()`), Check (`check()`, which writes the three CSV files), then the Power BI data model, the DAX measures and Excel tables, and the reports:
+The steps of `run.py`, in the order they run, and the two reports they feed:
 
-![High level architecture: 192 branch files, value_map.csv and config/client.yaml; run.py reads, cleans and checks them in pandas (10,089 rows read, 9,836 clean, 253 set aside, written to three CSV files); Power BI loads 5 tables in a star with 4 relationships and 14 DAX measures; the reports are weekly_report.xlsx with 4 sheets and a two-page Power BI report](docs/architecture.drawio.svg)
+![Data flow: 1 Collect, 192 branch files from 4 branches, 10,089 rows read, 48 totals rows skipped; 2 Clean, headers, dates, amounts and spellings to one standard; 3 Check, five rules then duplicates, 253 rows set aside with the reason; 4 Merge, one clean table of 9,836 rows and 3 CSV files; 5 the Excel report weekly_report.xlsx with 4 sheets, and the Power BI report with 14 measures and 2 pages](docs/data-flow.drawio.svg)
 
-Every file `run.py` reads and writes, and every read in the Power BI steps, one line each (28 reads):
+The same steps by tool: the Excel branch files, Python (`run.py`), the Excel report and Power BI:
 
-![Data flow: data/input/*.xlsx and value_map.csv; lines (10,089 rows as sent) and df (one standard); clean_sales.csv (9,836 rows), set_aside_rows.csv (253 rows with the reason) and file_log.csv (192 rows); the Power BI tables Sales, Set Aside, Files, Branch (from Files) and Date (1,461 days); the Excel Summary and Weekly sales tables and 14 DAX measures; weekly_report.xlsx and the two-page Power BI report](docs/data-flow.drawio.svg)
+![High level architecture: 192 branch files go into run.py, which collects, cleans, checks and merges them with pandas and writes weekly_report.xlsx (4 sheets) and three CSV files (clean_sales 9,836 rows, set_aside_rows 253, file_log 192); Power BI loads the CSV files into a model of 5 tables, 4 relationships and 14 DAX measures behind a two-page report](docs/architecture.drawio.svg)
 
 The Power BI data model: Sales, Set Aside and Files as fact tables, Branch and Date as dimensions:
 
